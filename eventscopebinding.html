@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="mylist"></ul>
+    <hr>
+    <ul id="yourlist"></ul>
+    <script>
+        var students=['Pravallika','Bindhu','Manju','Pooja','Shiva'];
+        for(var i=0;i<=students.length-1;i++){
+            var nli=document.createElement("li");
+            nli.innerText=students[i];
+            nli.onclick=function(){alert(i)}
+            document.getElementById("mylist").appendChild(nli);
+        }
+        
+
+        // closure
+        students.forEach(function(a,k){
+            // function abc(){alert(k+a)}
+            var neli=document.createElement("li");
+            neli.innerText=a;
+            
+            // neli.onclick=abc;
+            // console.dir(abc);
+            neli.onclick=function(){alert(k)}
+
+            // neli.onclick=function abc(){
+            //     students.splice(k,1);
+            //     console.log(students);
+            // }
+            document.getElementById("yourlist").appendChild(neli);
+        })
+        
+
+
+        function genUI(){
+            document.getElementById("yourlist").innerHTML=""
+            students.forEach(function(a,k){
+                var neli=document.createElement("li");
+                neli.innerText=a;
+                neli.onclick=function abc(){
+                students.splice(k,1);
+                console.log(students);
+                genUI()
+            }
+            document.getElementById("yourlist").appendChild(neli);
+            })
+            
+        }
+         genUI()   
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="d1"></ul>
+    <script>
+        var students=['Pravallika','Bindhu','Manju','Pooja','Shiva'];
+        for(var i=0;i<=students.length-1;i++){
+            var nli=document.createElement("li");
+            nli.innerText=students[i];
+            // nli.onclick=function(){ alert("Hi")}
+            var delBtn=document.createElement("button");
+            delBtn.innerText="delete";
+            delBtn.onclick=function(ev){
+                ev.target.parentElement.remove();
+            }
+            nli.appendChild(delBtn);
+            document.getElementById("d1").appendChild(nli);
+        }
+    
+    </script>
+</body>
+</html>
